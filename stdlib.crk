@@ -16,7 +16,7 @@
 
 import crack.ascii lstrip, radix, rstrip, strip;
 import crack.cont.array Array;
-import crack.fs makePath;
+import crack.fs cwd, makePath;
 import crack.io cerr, cout, Formatter, FStr, Reader, Seekable, Writer;
 import crack.io.readers LineReader;
 import crack.lang cmp, AppendBuffer, CString, Exception;
@@ -205,6 +205,17 @@ class LookUpCmd : Builtin {
 ## Returns true if the specified file exists.
 @function bool exists(String filename) {
     return makePath(filename).exists();
+}
+
+## Returns the current working directory.
+@function String _cwd() {
+    return cwd.getFullName();
+}
+
+## Change the current working directory (returns the full new directory name).
+@function String cd(String newCWD) {
+    cwd.set(newCWD);
+    return cwd.getFullName();
 }
 
 class DateTime : Date {
@@ -427,6 +438,8 @@ const Regex
     obj.define('help', HelpCmd());
     obj.define('lookUp', LookUpCmd());
     obj.define('exists', exists());
+    obj.define('cwd', _cwd());
+    obj.define('cd', cd());
     obj.define('DateTime', dateTime());
     obj.define('hours', hours());
     obj.define('days', days());

@@ -89,6 +89,14 @@ result = ev(I"
     ");
 @assert(result == BoolObj(true));
 
+# cd and cwd
+result = ev(I"
+    import [stdlib] cd cwd
+    if {!= [cd /tmp] /tmp} {give 'bad cwd result'}
+    give [cwd]
+    ");
+@assert(result == '/tmp');
+
 @assert(ev(I"import [stdlib] doc; doc $doc") ==
         ' Returns the doc string for a value.\n');
 
