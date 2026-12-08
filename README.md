@@ -10,6 +10,8 @@ This repository also includes several somewhat unrelated variations on the
 Crash concept, including the second-generation parser and the javascript
 implementation of something vaguely similar.
 
+This project is not operated by or associated with Google LLC.
+
 Installation
 ------------
 
